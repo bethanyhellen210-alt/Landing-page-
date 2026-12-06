@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(100% - 32px,760px);margin:a
 </div></section>
 <section><h2 class="section-title">ELISY HUB HIGHLIGHTS</h2><div class="ticker" aria-label="ELISY HUB platform features"><div class="ticker-track" id="ticker"></div></div></section>
 <section class="market-section" aria-label="Live market ticker"><div class="market-heading">LIVE MARKET WATCH</div><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="market-credit"><a href="https://www.tradingview.com/" target="_blank" rel="noopener">Market data by TradingView</a></div></div></section>
-<footer class="footer"><b>ELISY HUB</b><br>ONE BRAND. ALL YOUR TRADING DESTINATIONS.<br><br>Trading involves risk. Educational content and tools do not guarantee results.<br>© <span id="year"></span> ELISY HUB. All rights reserved.</footer>
+<footer class="footer"><b>ELISY HUB</b><br>ONE BRAND. ALL YOUR TRADING DESTINATIONS.<br><br>Trading involves risk. Educational content and tools do not guarantee results.<br>© 2027 ELISY HUB. All rights reserved.</footer>
 </main>
 <script>
 const flags=[['🇰🇪','KENYA'],['🇺🇸','USA'],['🇬🇧','UK'],['🇨🇦','CANADA'],['🇦🇺','AUSTRALIA'],['🇿🇦','SOUTH AFRICA'],['🇳🇬','NIGERIA'],['🇬🇭','GHANA'],['🇺🇬','UGANDA'],['🇹🇿','TANZANIA'],['🇮🇳','INDIA'],['🇵🇭','PHILIPPINES'],['🇦🇪','UAE'],['🇩🇪','GERMANY'],['🇫🇷','FRANCE'],['🇧🇷','BRAZIL'],['🇯🇵','JAPAN'],['🇸🇬','SINGAPORE']];
@@ -59,6 +59,6 @@ const highlights=[
 const track=document.getElementById("ticker");
 const chips=highlights.map(item=>'<span class="quote"><b>ELISY HUB</b> · '+item+'</span>').join("");
 track.innerHTML=chips+chips;
-document.getElementById("year").textContent=new Date().getFullYear();
+
 const tv=document.createElement("script");tv.src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";tv.async=true;tv.innerHTML=JSON.stringify({symbols:[{proName:"FX:EURUSD",title:"EUR/USD"},{proName:"FX:GBPUSD",title:"GBP/USD"},{proName:"FX:USDJPY",title:"USD/JPY"},{proName:"OANDA:XAUUSD",title:"GOLD"},{proName:"BITSTAMP:BTCUSD",title:"BTC/USD"},{proName:"NASDAQ:NDX",title:"NASDAQ 100"},{proName:"SP:SPX",title:"S&P 500"}],showSymbolLogo:false,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"en"});document.querySelector(".tradingview-widget-container__widget").appendChild(tv);
 </script></body></html>
