@@ -32,6 +32,75 @@
 .community-virtual-message b{color:#70caff;margin-right:6px}
 @keyframes community-scroll-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.community-virtual-track{animation:none;flex-wrap:wrap;width:auto}}
+
+/* Final mobile-first layout polish */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,video{max-width:100%}
+@media(max-width:760px){
+  .topbar{min-height:66px;gap:10px;flex-wrap:nowrap}
+  .brand{min-width:0;gap:9px}
+  .brand small{white-space:normal;line-height:1.25}
+  .mobile-menu{display:block;flex:0 0 auto}
+  .nav{display:none}
+  .mobile-menu[open] .mobile-menu-panel{display:grid}
+  .container{width:min(calc(100% - 32px),var(--max))}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding:38px 0 32px;gap:6px}
+  .hero h1{font-size:clamp(2.35rem,10vw,3.7rem);line-height:1.02;overflow-wrap:anywhere}
+  .hero-copy{max-width:100%;font-size:14px;line-height:1.65}
+  .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .hero-actions .btn{width:100%;justify-content:center;text-align:center}
+  .globe-wrap{width:100%;min-height:290px;overflow:hidden}
+  .globe{width:min(76vw,310px);height:auto}
+  .section{padding:46px 0}
+  .section-head h2{font-size:clamp(1.6rem,7vw,2.25rem)}
+  .feature-grid,.deriv-grid{grid-template-columns:minmax(0,1fr)}
+  .feature-card,.deriv-card,.travel-card{min-width:0}
+  .travel-row{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .travel-card{flex:0 0 min(78vw,280px);scroll-snap-align:start}
+  .community-wall{width:auto;margin:24px 12px 42px;padding:16px 13px}
+  .community-wall-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .community-feed,.community-compose{min-width:0;width:100%;padding:13px}
+  .community-wall-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .community-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .community-stat{min-width:0;padding:9px 6px;text-align:center}
+  .community-stat b{font-size:clamp(1rem,4.8vw,1.35rem)}
+  .community-stat span{font-size:10px;overflow-wrap:anywhere}
+  .community-virtual-feed{padding:10px}
+  .community-virtual-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .community-virtual-counts{gap:12px}
+  .community-virtual-counts span{font-size:10px}
+  .community-virtual-message{font-size:10px;max-width:78vw;white-space:normal}
+  .community-comments{max-height:340px;min-width:0}
+  .community-compose input,.community-compose textarea{font-size:16px}
+  .community-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .community-actions>*{width:100%;min-height:44px}
+  .footer{padding-bottom:28px}
+}
+@media(max-width:440px){
+  .container{width:calc(100% - 28px)}
+  .topbar{padding-top:10px;padding-bottom:10px}
+  .brand{font-size:12px}
+  .brand small{font-size:7px;letter-spacing:.07em}
+  .brand-mark{width:34px;height:34px;flex:0 0 34px}
+  .mobile-menu summary{padding:9px 10px;font-size:12px}
+  .mobile-menu-panel{right:0;min-width:min(230px,calc(100vw - 28px))}
+  .globe-wrap{min-height:255px}
+  .globe{width:min(72vw,260px)}
+  .float-label{max-width:112px;white-space:normal}
+  .community-wall{margin-left:8px;margin-right:8px;padding:13px 10px}
+  .community-feed-title{align-items:flex-start;flex-direction:column}
+  .community-virtual-label{font-size:9px;line-height:1.4}
+  .community-virtual-counts{justify-content:space-between}
+  .community-virtual-counts b{font-size:14px}
+  .community-virtual-message{max-width:82vw}
+  .comment-meta{gap:5px}
+  .comment-meta time{width:100%;margin-left:0}
+  .proof{flex-wrap:wrap}
+}
+@media(min-width:761px) and (max-width:1050px){
+  .community-wall-grid{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr)}
+  .container{width:min(calc(100% - 44px),var(--max))}
+}
 </style></head><body>
 <div class="container"><header class="topbar"><a class="brand" href="#"><span class="brand-mark">E</span><span>ELISY HUB<small>GLOBAL TRADING TOOLS &amp; EDUCATION</small></span></a><nav class="nav"><a href="#platform">Platform</a><a href="#academy">Academy</a><a href="#global">Explore</a><a class="nav-cta" href="https://elisy-vps-pulse.lovable.app/" target="_blank" rel="noopener">Open Forex Platform ↗</a></nav><details class="mobile-menu"><summary>☰ Menu</summary><div class="mobile-menu-panel"><a href="#platform">Platform</a><a href="#academy">Academy</a><a href="#global">Explore the world</a><a href="https://elisy-vps-pulse.lovable.app/" target="_blank" rel="noopener">Open Forex Platform ↗</a><a href="https://www.elisy.store/" target="_blank" rel="noopener">Deriv Resources ↗</a></div></details></header>
 <section class="hero"><div><div class="eyebrow">ONE BRAND. GLOBAL OPPORTUNITY.</div><h1>Trade smarter.<br><span class="gradient">Think globally.</span></h1><p class="hero-copy">Your gateway to AI-assisted chart analysis, forex education, trading tools and Deriv resources — all connected through ELISY HUB.</p><div class="hero-actions"><a class="btn btn-primary" href="https://elisy-vps-pulse.lovable.app/" target="_blank" rel="noopener">Explore Forex Platform ↗</a><a class="btn btn-secondary" href="https://www.elisy.store/" target="_blank" rel="noopener">Discover Deriv Resources</a></div><div class="proof"><div><strong>34K</strong><span>Community likes</span></div><div><strong>567K</strong><span>Views shared</span></div><div><strong>GLOBAL</strong><span>Built for traders everywhere</span></div></div></div>
