@@ -8,6 +8,29 @@ const prisma = globalForPrisma.elisyCommunityPrisma || new PrismaClient({
 if (process.env.NODE_ENV !== "production") globalForPrisma.elisyCommunityPrisma = prisma;
 
 const POST_KEY = "global-wall";
+const OFFICIAL_MOTIVATION = [
+  ["motivation-discipline", "DISCIPLINE", "Stay consistent. Your future is built one day at a time."],
+  ["motivation-dream-big", "DREAM BIG", "Learn today, build tomorrow, explore the world."],
+  ["motivation-keep-going", "KEEP GOING", "Small steps can lead to big achievements."],
+  ["motivation-trader-mindset", "TRADER MINDSET", "Patience and risk management matter."],
+  ["motivation-global-vision", "GLOBAL VISION", "Your goals can take you beyond borders."],
+  ["motivation-stay-focused", "STAY FOCUSED", "Progress comes from daily action."],
+  ["motivation-keep-learning", "KEEP LEARNING", "Every chart is another chance to learn."],
+  ["motivation-build-your-future", "BUILD YOUR FUTURE", "Skills first. Consistency always."],
+];
+async function ensureOfficialMotivation() {
+  await prisma.communityComment.createMany({
+    data: OFFICIAL_MOTIVATION.map(([id, title, body], index) => ({
+      id,
+      displayName: "ELISY HUB",
+      country: "Worldwide",
+      body: title + " — " + body,
+      visitorId: "elisy-hub-official",
+      createdAt: new Date(Date.now() - (OFFICIAL_MOTIVATION.length - index) * 1000),
+    })),
+    skipDuplicates: true,
+  });
+}
 const validVisitor = (value) => typeof value === "string" && /^[a-zA-Z0-9-]{8,64}$/.test(value);
 const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
