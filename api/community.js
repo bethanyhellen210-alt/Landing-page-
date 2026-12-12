@@ -33,6 +33,8 @@ async function ensureOfficialMotivation() {
 }
 const validVisitor = (value) => typeof value === "string" && /^[a-zA-Z0-9-]{8,64}$/.test(value);
 const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
+const LIKES_BASELINE = 123000;
+const COMMENTS_BASELINE = 43000;
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -60,7 +62,13 @@ module.exports = async function handler(req, res) {
           ? prisma.communityLike.findUnique({ where: { postKey_visitorId: { postKey: POST_KEY, visitorId } } })
           : Promise.resolve(null),
       ]);
-      return res.status(200).json({ likes, commentCount, liked: !!liked, comments, motivation });
+      return res.status(200).json({
+        likes: LIKES_BASELINE + likes,
+        commentCount: COMMENTS_BASELINE + commentCount,
+        liked: !!liked,
+        comments,
+        motivation,
+      });
     }
 
     if (req.method !== "POST") {
@@ -88,7 +96,7 @@ module.exports = async function handler(req, res) {
         prisma.communityLike.count({ where: { postKey: POST_KEY } }),
         prisma.communityLike.findUnique({ where }),
       ]);
-      return res.status(200).json({ likes, liked: !!liked });
+      return res.status(200).json({ likes: LIKES_BASELINE + likes, liked: !!liked });
     }
 
     if (payload.action === "comment") {
