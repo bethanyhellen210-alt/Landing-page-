@@ -40,6 +40,7 @@ module.exports = async function handler(req, res) {
 
   try {
     if (req.method === "GET") {
+      await ensureOfficialMotivation();
       const visitorId = clean(req.query?.visitorId, 64);
       const [likes, commentCount, comments, motivation, liked] = await Promise.all([
         prisma.communityLike.count({ where: { postKey: POST_KEY } }),
