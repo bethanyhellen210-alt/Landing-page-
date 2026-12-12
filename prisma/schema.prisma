@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CommunityComment {
+  id          String   @id @default(cuid())
+  displayName String   @db.VarChar(40)
+  country     String?  @db.VarChar(60)
+  body        String   @db.VarChar(600)
+  visitorId   String   @db.VarChar(64)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@index([visitorId, createdAt])
+}
+
+model CommunityLike {
+  id        String   @id @default(cuid())
+  postKey   String   @default("global-wall") @db.VarChar(80)
+  visitorId String   @db.VarChar(64)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([postKey, visitorId])
+  @@index([postKey])
+}
