@@ -41,19 +41,25 @@ module.exports = async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const visitorId = clean(req.query?.visitorId, 64);
-      const [likes, commentCount, comments, liked] = await Promise.all([
+      const [likes, commentCount, comments, motivation, liked] = await Promise.all([
         prisma.communityLike.count({ where: { postKey: POST_KEY } }),
-        prisma.communityComment.count(),
+        prisma.communityComment.count({ where: { visitorId: { not: "elisy-hub-official" } } }),
         prisma.communityComment.findMany({
+          where: { visitorId: { not: "elisy-hub-official" } },
           orderBy: { createdAt: "desc" },
           take: 50,
+          select: { id: true, displayName: true, country: true, body: true, createdAt: true },
+        }),
+        prisma.communityComment.findMany({
+          where: { visitorId: "elisy-hub-official" },
+          orderBy: { createdAt: "asc" },
           select: { id: true, displayName: true, country: true, body: true, createdAt: true },
         }),
         validVisitor(visitorId)
           ? prisma.communityLike.findUnique({ where: { postKey_visitorId: { postKey: POST_KEY, visitorId } } })
           : Promise.resolve(null),
       ]);
-      return res.status(200).json({ likes, commentCount, liked: !!liked, comments });
+      return res.status(200).json({ likes, commentCount, liked: !!liked, comments, motivation });
     }
 
     if (req.method !== "POST") {
