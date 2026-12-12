@@ -8,6 +8,29 @@ const prisma = globalForPrisma.elisyCommunityPrisma || new PrismaClient({
 if (process.env.NODE_ENV !== "production") globalForPrisma.elisyCommunityPrisma = prisma;
 
 const POST_KEY = "global-wall";
+const OFFICIAL_MOTIVATION = [
+  ["motivation-discipline", "DISCIPLINE", "Stay consistent. Your future is built one day at a time."],
+  ["motivation-dream-big", "DREAM BIG", "Learn today, build tomorrow, explore the world."],
+  ["motivation-keep-going", "KEEP GOING", "Small steps can lead to big achievements."],
+  ["motivation-trader-mindset", "TRADER MINDSET", "Patience and risk management matter."],
+  ["motivation-global-vision", "GLOBAL VISION", "Your goals can take you beyond borders."],
+  ["motivation-stay-focused", "STAY FOCUSED", "Progress comes from daily action."],
+  ["motivation-keep-learning", "KEEP LEARNING", "Every chart is another chance to learn."],
+  ["motivation-build-your-future", "BUILD YOUR FUTURE", "Skills first. Consistency always."],
+];
+async function ensureOfficialMotivation() {
+  await prisma.communityComment.createMany({
+    data: OFFICIAL_MOTIVATION.map(([id, title, body], index) => ({
+      id,
+      displayName: "ELISY HUB",
+      country: "Worldwide",
+      body: title + " — " + body,
+      visitorId: "elisy-hub-official",
+      createdAt: new Date(Date.now() - (OFFICIAL_MOTIVATION.length - index) * 1000),
+    })),
+    skipDuplicates: true,
+  });
+}
 const validVisitor = (value) => typeof value === "string" && /^[a-zA-Z0-9-]{8,64}$/.test(value);
 const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
@@ -18,19 +41,25 @@ module.exports = async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const visitorId = clean(req.query?.visitorId, 64);
-      const [likes, commentCount, comments, liked] = await Promise.all([
+      const [likes, commentCount, comments, motivation, liked] = await Promise.all([
         prisma.communityLike.count({ where: { postKey: POST_KEY } }),
-        prisma.communityComment.count(),
+        prisma.communityComment.count({ where: { visitorId: { not: "elisy-hub-official" } } }),
         prisma.communityComment.findMany({
+          where: { visitorId: { not: "elisy-hub-official" } },
           orderBy: { createdAt: "desc" },
           take: 50,
+          select: { id: true, displayName: true, country: true, body: true, createdAt: true },
+        }),
+        prisma.communityComment.findMany({
+          where: { visitorId: "elisy-hub-official" },
+          orderBy: { createdAt: "asc" },
           select: { id: true, displayName: true, country: true, body: true, createdAt: true },
         }),
         validVisitor(visitorId)
           ? prisma.communityLike.findUnique({ where: { postKey_visitorId: { postKey: POST_KEY, visitorId } } })
           : Promise.resolve(null),
       ]);
-      return res.status(200).json({ likes, commentCount, liked: !!liked, comments });
+      return res.status(200).json({ likes, commentCount, liked: !!liked, comments, motivation });
     }
 
     if (req.method !== "POST") {
